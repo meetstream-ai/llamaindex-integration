@@ -30,7 +30,7 @@ def test_dispatch_tool_parameters(api_mock, client):
     api_mock.post("/bots/create_bot").mock(
         return_value=httpx.Response(201, json={"bot_id": "bot_1", "transcript_id": "tr_1", "status": "Active"})
     )
-    result = _tool("dispatch_meetstream_bot", client).call(meeting_url="https://meet.google.com/abc-defg-hij", bot_name="Standup Bot")
+    result = _tool("dispatch_meetstream_bot", client).call(meeting_url="https://meet.google.com/qhv-rnzw-ktp", bot_name="Standup Bot")
 
     assert result.raw_output == {"bot_id": "bot_1", "meeting_id": "bot_1", "status": "Active", "transcript_id": "tr_1"}
     sent = json.loads(api_mock.calls.last.request.content)

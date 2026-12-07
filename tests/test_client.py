@@ -45,13 +45,13 @@ def test_defaults_to_meetstream_api(monkeypatch):
 
 def test_dispatch_bot_uses_meetstream_transcription_by_default(api_mock, client):
     api_mock.post("/bots/create_bot").mock(
-        return_value=httpx.Response(201, json={"bot_id": BOT, "transcript_id": "tr_1", "meeting_url": "https://meet.google.com/abc-defg-hij", "status": "Active"})
+        return_value=httpx.Response(201, json={"bot_id": BOT, "transcript_id": "tr_1", "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "status": "Active"})
     )
-    result = client.dispatch_bot("https://meet.google.com/abc-defg-hij", bot_name="Bot")
+    result = client.dispatch_bot("https://meet.google.com/qhv-rnzw-ktp", bot_name="Bot")
 
     assert (result.bot_id, result.meeting_id, result.status, result.transcript_id) == (BOT, BOT, "Active", "tr_1")
     body = _sent(api_mock)
-    assert body["meeting_link"] == "https://meet.google.com/abc-defg-hij"
+    assert body["meeting_link"] == "https://meet.google.com/qhv-rnzw-ktp"
     assert body["recording_config"]["transcript"] == {"provider": {"meetstream": {"language": "auto"}}}
     assert api_mock.calls.last.request.headers["Authorization"] == "Token ms_test_key"
 
@@ -124,7 +124,7 @@ def test_get_transcript_uses_the_transcript_id_from_create_bot(api_mock, client)
     api_mock.post("/bots/create_bot").mock(return_value=httpx.Response(201, json={"bot_id": BOT, "transcript_id": "tr_9"}))
     detail = _detail(api_mock)
     api_mock.get("/transcript/tr_9/get_transcript").mock(return_value=httpx.Response(200, json=[{"transcript": "Hi"}]))
-    client.dispatch_bot("https://meet.google.com/abc-defg-hij")
+    client.dispatch_bot("https://meet.google.com/qhv-rnzw-ktp")
     assert client.get_transcript(BOT).segments[0].text == "Hi"
     assert not detail.called
 
