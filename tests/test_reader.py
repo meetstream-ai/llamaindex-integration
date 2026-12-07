@@ -38,9 +38,9 @@ def test_reader_returns_one_document_per_segment(api_mock, client):
 
 def test_reader_metadata_is_correct(api_mock, client):
     api_mock.post("/bots/create_bot").mock(
-        return_value=httpx.Response(201, json={"bot_id": "bot_1", "meeting_url": "https://meet.google.com/abc-defg-hij", "status": "Active"})
+        return_value=httpx.Response(201, json={"bot_id": "bot_1", "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "status": "Active"})
     )
-    client.dispatch_bot("https://meet.google.com/abc-defg-hij")
+    client.dispatch_bot("https://meet.google.com/qhv-rnzw-ktp")
     _mock_transcript(api_mock, [{"speaker": "Alex", "transcript": "Hello.", "start_time": 1.0, "end_time": 2.0}])
     _mock_status(api_mock)
 
@@ -77,7 +77,7 @@ def test_reader_handles_missing_speaker_and_timestamps(api_mock, client):
 def test_reader_metadata_fetch_failure_does_not_fail_the_load(api_mock, client):
     # The transcript id is known from create_bot, so only the metadata lookup fails.
     api_mock.post("/bots/create_bot").mock(return_value=httpx.Response(201, json={"bot_id": "bot_1", "transcript_id": "tr_bot_1"}))
-    client.dispatch_bot("https://meet.google.com/abc-defg-hij")
+    client.dispatch_bot("https://meet.google.com/qhv-rnzw-ktp")
     api_mock.get("/transcript/tr_bot_1/get_transcript").mock(return_value=httpx.Response(200, json=[{"transcript": "Hello."}]))
     api_mock.get("/bots/bot_1/detail").mock(return_value=httpx.Response(404, json={"message": "not found"}))
 

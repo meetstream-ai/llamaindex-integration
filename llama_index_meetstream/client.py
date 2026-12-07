@@ -174,7 +174,7 @@ class MeetStreamClient:
         from llama_index_meetstream import MeetStreamClient
 
         client = MeetStreamClient(api_key="...")               # or set MEETSTREAM_API_KEY
-        bot = client.dispatch_bot("https://meet.google.com/abc-defg-hij")
+        bot = client.dispatch_bot("https://meet.google.com/qhv-rnzw-ktp")
         transcript = client.get_transcript(bot.meeting_id)      # once the meeting has ended
         ```
 
